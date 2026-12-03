@@ -109,6 +109,18 @@
         <loc>https://support-and-care.github.io/doc-for-maven/app-developer/tutorials/running-tests/</loc>
       </url>
       <url>
+        <loc>https://support-and-care.github.io/doc-for-maven/blog/</loc>
+      </url>
+      <url>
+        <loc>https://support-and-care.github.io/doc-for-maven/blog/2026/11/03/false-statements-about-maven-do-not-use-mvn-clean-install/</loc>
+      </url>
+      <url>
+        <loc>https://support-and-care.github.io/doc-for-maven/blog/2026/11/08/false-statements-about-maven-maven-is-slow/</loc>
+      </url>
+      <url>
+        <loc>https://support-and-care.github.io/doc-for-maven/blog/category/false-statements-about-maven/</loc>
+      </url>
+      <url>
         <loc>https://support-and-care.github.io/doc-for-maven/community/</loc>
       </url>
       <url>
