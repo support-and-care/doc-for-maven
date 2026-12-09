@@ -3,3 +3,5 @@
 .venv
 site
 .cache
+catalogue/node_modules
+catalogue/.next

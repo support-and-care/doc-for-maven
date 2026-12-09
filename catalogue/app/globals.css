@@ -1,0 +1,24 @@
+:root {
+  --font-sans: system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --color-muted: #666;
+}
+
+body {
+  font-family: var(--font-sans);
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.plugin {
+  margin-bottom: 1rem;
+}
+
+.plugin-name {
+  font-family: var(--font-mono);
+}
+
+.muted {
+  color: var(--color-muted);
+}
