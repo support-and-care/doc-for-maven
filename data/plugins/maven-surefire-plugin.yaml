@@ -1,0 +1,7 @@
+name: maven-surefire-plugin
+summary: Runs unit tests in the test phase.
+task: Run tests
+maintainer: core
+version: 3.5.3
+docs: https://maven.apache.org/surefire/maven-surefire-plugin/
+source: https://github.com/apache/maven-surefire

@@ -1,0 +1,7 @@
+name: maven-compiler-plugin
+summary: Compiles the project's Java sources.
+task: Compile code
+maintainer: core
+version: 3.14.0
+docs: https://maven.apache.org/plugins/maven-compiler-plugin/
+source: https://github.com/apache/maven-compiler-plugin

@@ -65,6 +65,34 @@ If you want to run the pre-commit hook manually for all files in the repository,
 pre-commit run --all-files
 ```
 
+## Plugin catalogue
+
+The plugin catalogue is a separate website in `catalogue/`, built with Next.js.
+Plugin data lives in `data/plugins/`, one YAML file per plugin, so both sites can use it.
+
+```text
+docs/            documentation (Zensical)
+catalogue/       plugin catalogue (Next.js)
+data/plugins/    plugin data shared by both
+```
+
+Run the catalogue locally (needs Node.js 24 and pnpm, e.g. `corepack enable pnpm`):
+
+```sh
+cd catalogue
+pnpm install
+pnpm dev         # http://localhost:3000/
+```
+
+Run both sites in containers:
+
+```sh
+docker compose up --build   # docs on http://localhost:8086/, catalogue on http://localhost:3000/
+```
+
+Each site has its own Dockerfile: `Dockerfile` for the docs and `catalogue/Dockerfile` for the catalogue.
+Both are built from the repository root, because the catalogue needs `data/`.
+
 ## Writing a blog post
 
 Add a Markdown file to `docs/blog/posts/`.

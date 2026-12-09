@@ -1,0 +1,13 @@
+# dependencies
+/node_modules
+
+# next.js build output and generated files
+/.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# env files
+.env*
+
+# debug
+npm-debug.log*

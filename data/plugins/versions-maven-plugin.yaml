@@ -1,0 +1,7 @@
+name: versions-maven-plugin
+summary: Reports and updates dependency and plugin versions.
+task: Check updates
+maintainer: mojohaus
+version: 2.18.0
+docs: https://www.mojohaus.org/versions/versions-maven-plugin/
+source: https://github.com/mojohaus/versions
