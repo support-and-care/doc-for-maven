@@ -14,7 +14,7 @@ Apache, Apache Maven™, and the Apache Maven™ logo are either registered trad
 """
 repo_name = "apache/maven"
 repo_url = "https://github.com/apache/maven"
-edit_uri = "https://github.com/support-and-care/doc-for-maven/edit/main/docs/"
+edit_uri = "https://github.com/support-and-care/doc-for-maven/edit/main/docs-site/docs/"
 extra_css = ["assets/stylesheets/extra.css"]
 
 nav = [

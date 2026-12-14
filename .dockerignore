@@ -1,7 +1,7 @@
 .git
 .github
-.venv
-site
-.cache
+docs-site/.venv
+docs-site/site
+docs-site/.cache
 catalogue/node_modules
 catalogue/.next

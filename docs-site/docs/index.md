@@ -34,4 +34,4 @@ Each persona has its own tutorials, how-to guides, key concepts, and reference m
 !!! warning "🚧 Dummy structure — content pending"
     This site reflects the proposed information architecture.
 Most pages are placeholders created during the Phase 1 restructure; real content is still being written or migrated.
-See `information-architecture.md` in the repository root for the full plan.
+See `docs-site/information-architecture.md` in the repository for the full plan.

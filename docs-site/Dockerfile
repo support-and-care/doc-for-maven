@@ -4,7 +4,8 @@ WORKDIR /app
 
 RUN pip install --no-cache-dir zensical
 
-COPY . .
+# Built from the repository root (see docker-compose.yml)
+COPY docs-site/ ./
 
 RUN zensical build
 

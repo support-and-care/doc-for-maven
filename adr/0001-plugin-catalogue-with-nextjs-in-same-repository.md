@@ -30,12 +30,13 @@ We build the catalogue with Next.js, and keep Zensical for the documentation.
 Both live in this repository:
 
 ```text
-docs/            documentation (Zensical)
+docs-site/       documentation (Zensical)
 catalogue/       plugin catalogue (Next.js)
 data/plugins/    plugin data, one YAML file per plugin, shared by both
 ```
 
-Each site has its own Dockerfile and runs as its own service.
+Each site has its own folder with its own configuration and Dockerfile, and runs as its own service.
+Only files shared by the whole repository stay at the root.
 The plugin data lives at the repository root, so the documentation can use it later too.
 
 ## Options considered

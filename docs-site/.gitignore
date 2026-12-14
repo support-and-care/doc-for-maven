@@ -1,0 +1,17 @@
+# Virtual environment
+.venv/
+
+# Zensical build output
+site/
+
+# Zensical cache
+.cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
