@@ -5,7 +5,7 @@ This repository holds two separate websites: the Maven documentation and the Mav
 ```text
 docs-site/       documentation (Zensical), see docs-site/README.md
 catalogue/       plugin catalogue (Next.js)
-data/plugins/    plugin data shared by both
+data/            plugin data shared by both (plugins.yaml)
 adr/             architecture decision records
 ```
 
@@ -38,7 +38,8 @@ See [docs-site/README.md](docs-site/README.md) for how to set up, run and write 
 ## Plugin catalogue
 
 The plugin catalogue is a separate website in `catalogue/`, built with Next.js.
-Plugin data lives in `data/plugins/`, one YAML file per plugin, so both sites can use it.
+Plugin data lives in `data/plugins.yaml`, one YAML file for all plugins, so both sites can use it.
+The catalogue shows the plugins in the order of that file.
 
 Run the catalogue locally (needs Node.js 24 and pnpm, e.g. `corepack enable pnpm`):
 
