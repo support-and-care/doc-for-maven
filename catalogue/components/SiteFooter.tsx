@@ -36,13 +36,13 @@ export function SiteFooter() {
           <h2 id="footer-catalog" className={columnTitle}>
             CATALOG
           </h2>
-          <a href="#plugins" className={footerLink}>
+          <a href="/plugins" className={footerLink}>
             All plugins
           </a>
-          <a href="#categories" className={footerLink}>
+          <a href="/#categories" className={footerLink}>
             Categories
           </a>
-          <a href="#search" className={footerLink}>
+          <a href="/#search" className={footerLink}>
             Popular tasks
           </a>
         </nav>
@@ -64,7 +64,7 @@ export function SiteFooter() {
 
         <div className={column}>
           <h2 className={columnTitle}>DATA</h2>
-          <p className="flex items-center gap-2 font-mono text-xs font-medium whitespace-nowrap">
+          <p className="flex items-center gap-2 font-mono text-xs font-medium lg:whitespace-nowrap">
             {/* 8px dot; the SVG is larger to make room for its glow. */}
             <span aria-hidden="true" className="relative size-2 shrink-0">
               <Image src={liveDot} alt="" unoptimized className="absolute -inset-1.5 max-w-none" />

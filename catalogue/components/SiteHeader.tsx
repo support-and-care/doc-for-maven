@@ -17,9 +17,7 @@ export function SiteHeader() {
           variant="ghost"
           className={`${navItem} bg-accent font-semibold text-accent-foreground hover:bg-accent hover:text-accent-foreground`}
         >
-          <Link href="/" aria-current="page">
-            Catalog
-          </Link>
+          <Link href="/plugins">Catalog</Link>
         </Button>
         <Button asChild variant="ghost" className={navItem}>
           <a href={links.docs}>Docs</a>

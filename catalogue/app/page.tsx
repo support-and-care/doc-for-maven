@@ -5,7 +5,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { getPlugins } from "@/lib/plugins";
 
 export default function Home() {
-  const plugins = getPlugins();
+  // Retired plugins are only listed on /plugins.
+  const plugins = getPlugins().filter((plugin) => !plugin.retired);
 
   return (
     <>

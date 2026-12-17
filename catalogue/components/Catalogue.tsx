@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,13 +12,14 @@ import {
   type CategoryId,
   matchesQuery,
   type Plugin,
+  popularTasks,
   shortName,
 } from "@/lib/catalogue";
 import { cn } from "@/lib/utils";
 import { categoryStyles } from "./categoryStyles";
 import { PluginCard } from "./PluginCard";
 
-// Number of plugins shown before "Show all plugins".
+// Number of plugins shown before "Show all plugins" (which opens /plugins).
 const POPULAR_LIMIT = 6;
 const POPULAR_TASKS_LIMIT = 4;
 
@@ -37,7 +39,6 @@ type CatalogueProps = {
 export function Catalogue({ plugins }: CatalogueProps) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryId | null>(null);
-  const [showAll, setShowAll] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLElement>(null);
 
@@ -54,21 +55,13 @@ export function Catalogue({ plugins }: CatalogueProps) {
   }, []);
 
   // The most common tasks in the data, as one-click searches.
-  const popularTasks = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const plugin of plugins) counts.set(plugin.task, (counts.get(plugin.task) ?? 0) + 1);
-    return [...counts.entries()]
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, POPULAR_TASKS_LIMIT)
-      .map(([task]) => task);
-  }, [plugins]);
+  const chips = useMemo(() => popularTasks(plugins, POPULAR_TASKS_LIMIT), [plugins]);
 
   const isFiltered = query.trim() !== "" || category !== null;
   const matches = plugins.filter(
     (plugin) => (category === null || plugin.category === category) && matchesQuery(plugin, query),
   );
-  const visible = isFiltered || showAll ? matches : matches.slice(0, POPULAR_LIMIT);
-  const hiddenCount = matches.length - visible.length;
+  const visible = isFiltered ? matches : matches.slice(0, POPULAR_LIMIT);
 
   function scrollToResults() {
     resultsRef.current?.scrollIntoView({ block: "start" });
@@ -86,11 +79,9 @@ export function Catalogue({ plugins }: CatalogueProps) {
     scrollToResults();
   }
 
-  function showEverything() {
+  function clearFilters() {
     setQuery("");
     setCategory(null);
-    setShowAll(true);
-    scrollToResults();
   }
 
   const categoryLabel = CATEGORIES.find((c) => c.id === category)?.label;
@@ -142,12 +133,12 @@ export function Catalogue({ plugins }: CatalogueProps) {
           </Button>
         </form>
 
-        {popularTasks.length > 0 && (
+        {chips.length > 0 && (
           <div className="flex flex-wrap items-center justify-center gap-2">
             <span className="font-mono text-xs font-medium tracking-[0.24px] text-muted-foreground">
               Popular
             </span>
-            {popularTasks.map((task) => (
+            {chips.map((task) => (
               <Button
                 key={task}
                 type="button"
@@ -243,8 +234,8 @@ export function Catalogue({ plugins }: CatalogueProps) {
                 : "The essentials most Maven builds reach for first."}
             </p>
           </div>
-          <Button variant="link" className={headingLink} onClick={showEverything}>
-            Browse all {plugins.length} →
+          <Button asChild variant="link" className={headingLink}>
+            <Link href="/plugins">Browse all {plugins.length} →</Link>
           </Button>
         </div>
 
@@ -260,26 +251,24 @@ export function Catalogue({ plugins }: CatalogueProps) {
             <Button
               variant="link"
               className="h-auto p-0 text-[15px] font-semibold text-brand underline"
-              onClick={showEverything}
+              onClick={clearFilters}
             >
-              show all plugins
+              clear the search
             </Button>
             .
           </p>
         )}
       </section>
 
-      {(hiddenCount > 0 || isFiltered) && (
-        <div className="flex justify-center pt-10">
-          <Button
-            variant="outline"
-            onClick={showEverything}
-            className="h-auto rounded-xl bg-card px-7 py-3.5 text-[15px] font-semibold shadow-card hover:border-border-strong hover:bg-card"
-          >
-            Show all plugins
-          </Button>
-        </div>
-      )}
+      <div className="flex justify-center pt-10">
+        <Button
+          asChild
+          variant="outline"
+          className="h-auto rounded-xl bg-card px-7 py-3.5 text-[15px] font-semibold shadow-card hover:border-border-strong hover:bg-card"
+        >
+          <Link href="/plugins">Show all plugins</Link>
+        </Button>
+      </div>
     </>
   );
 }

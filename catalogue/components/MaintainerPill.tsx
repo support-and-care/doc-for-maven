@@ -9,12 +9,13 @@ const styles: Record<Maintainer, string> = {
   community: "border-border-strong bg-transparent text-foreground",
 };
 
-export function MaintainerPill({ maintainer }: { maintainer: Maintainer }) {
+export function MaintainerPill({ maintainer, className }: { maintainer: Maintainer; className?: string }) {
   return (
     <Badge
       className={cn(
         "h-auto rounded-full px-2.5 py-1 font-mono text-[11px] font-medium",
         styles[maintainer] ?? styles.community,
+        className,
       )}
     >
       <span className="sr-only">Maintained by </span>

@@ -5,9 +5,11 @@ export type CategoryId = "build" | "testing" | "packaging" | "quality";
 
 export type Maintainer = "core" | "mojohaus" | "community";
 
+export type Persona = "app-developer" | "library-author" | "build-engineer" | "release-manager";
+
 // "ok" means the last security scan found no known CVEs.
 // Plugins without a scan result show as pending.
-export type SecurityStatus = "ok" | "pending";
+export type SecurityStatus = "ok" | "pending" | "not-scanned";
 
 export type Plugin = {
   name: string;
@@ -15,11 +17,14 @@ export type Plugin = {
   task: string;
   category: CategoryId;
   maintainer: Maintainer;
+  personas?: Persona[];
   version: string;
   docs: string;
   source: string;
   keywords?: string[];
   security?: SecurityStatus;
+  // No longer maintained: shown struck through, hidden unless asked for.
+  retired?: boolean;
 };
 
 export type Category = {
@@ -33,6 +38,15 @@ export const CATEGORIES: Category[] = [
   { id: "testing", label: "Testing" },
   { id: "packaging", label: "Packaging" },
   { id: "quality", label: "Quality" },
+];
+
+export const MAINTAINERS: Maintainer[] = ["core", "mojohaus", "community"];
+
+export const PERSONAS: { id: Persona; label: string }[] = [
+  { id: "app-developer", label: "App developer" },
+  { id: "library-author", label: "Library author" },
+  { id: "build-engineer", label: "Build / CI engineer" },
+  { id: "release-manager", label: "Release manager" },
 ];
 
 // "maven-compiler-plugin" -> "compiler", "versions-maven-plugin" -> "versions"
@@ -49,6 +63,7 @@ function searchText(plugin: Plugin): string {
     plugin.summary,
     plugin.task,
     plugin.category,
+    plugin.maintainer,
     ...(plugin.keywords ?? []),
   ]
     .join(" ")
@@ -66,4 +81,14 @@ export function matchesQuery(plugin: Plugin, query: string): boolean {
   if (words.length === 0) return true;
   const text = searchText(plugin);
   return words.every((word) => text.includes(word));
+}
+
+// The most common tasks, most common first: used for the "Popular" chips.
+export function popularTasks(plugins: Plugin[], limit: number): string[] {
+  const counts = new Map<string, number>();
+  for (const plugin of plugins) counts.set(plugin.task, (counts.get(plugin.task) ?? 0) + 1);
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, limit)
+    .map(([task]) => task);
 }
