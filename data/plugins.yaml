@@ -1,5 +1,6 @@
 # Plugins listed in the Maven Plugin Catalogue.
-# The catalogue shows them in this order. To add a plugin, add an entry to this list.
+# The catalogue shows them in this order: roughly the order of the build
+# lifecycle. To add a plugin, add an entry to this list.
 #
 # Fields:
 #   name        artifact ID
@@ -7,11 +8,15 @@
 #   task        what you want to get done, in plain words (used by the search)
 #   category    build | testing | packaging | quality
 #   maintainer  core | mojohaus | community
+#   personas    who reaches for it: app-developer | library-author |
+#               build-engineer | release-manager
 #   version     latest stable version on Maven Central
 #   docs        documentation URL
 #   source      source code URL
 #   keywords    optional: extra search words
-#   security    optional: "ok" when the last scan found no known CVEs
+#   security    optional: ok (last scan found no known CVEs) | pending |
+#               not-scanned; pending when left out
+#   retired     optional: true when the plugin is no longer maintained
 
 plugins:
 
@@ -20,7 +25,8 @@ plugins:
     task: Compile code
     category: build
     maintainer: core
-    version: 3.14.0
+    personas: [app-developer, library-author, build-engineer]
+    version: 3.16.0
     docs: https://maven.apache.org/plugins/maven-compiler-plugin/
     source: https://github.com/apache/maven-compiler-plugin
 
@@ -29,15 +35,28 @@ plugins:
     task: Run tests
     category: testing
     maintainer: core
-    version: 3.5.3
+    personas: [app-developer, library-author, build-engineer]
+    version: 3.7.0
     docs: https://maven.apache.org/surefire/maven-surefire-plugin/
     source: https://github.com/apache/maven-surefire
+
+  - name: maven-failsafe-plugin
+    summary: Runs integration tests without failing the build early.
+    task: Run tests
+    category: testing
+    maintainer: core
+    personas: [app-developer, build-engineer]
+    version: 3.7.0
+    docs: https://maven.apache.org/surefire/maven-failsafe-plugin/
+    source: https://github.com/apache/maven-surefire
+    keywords: [integration]
 
   - name: maven-jar-plugin
     summary: Builds a JAR from compiled classes and resources.
     task: Package a JAR
     category: packaging
     maintainer: core
+    personas: [app-developer, library-author]
     version: 3.5.1
     docs: https://maven.apache.org/plugins/maven-jar-plugin/
     source: https://github.com/apache/maven-jar-plugin
@@ -47,27 +66,81 @@ plugins:
     task: Package a JAR
     category: packaging
     maintainer: core
+    personas: [app-developer, library-author]
     version: 3.6.2
     docs: https://maven.apache.org/plugins/maven-shade-plugin/
     source: https://github.com/apache/maven-shade-plugin
+
+  - name: maven-enforcer-plugin
+    summary: "Enforces rules: Java/Maven versions, banned deps, convergence."
+    task: Enforce build rules
+    category: quality
+    maintainer: core
+    personas: [library-author, build-engineer]
+    version: 3.7.0
+    docs: https://maven.apache.org/enforcer/maven-enforcer-plugin/
+    source: https://github.com/apache/maven-enforcer
+
+  - name: maven-javadoc-plugin
+    summary: Generates Javadoc API docs and javadoc JARs.
+    task: Generate docs
+    category: packaging
+    maintainer: core
+    personas: [library-author, release-manager]
+    version: 3.12.0
+    docs: https://maven.apache.org/plugins/maven-javadoc-plugin/
+    source: https://github.com/apache/maven-javadoc-plugin
+
+  - name: maven-dependency-plugin
+    summary: Analyzes, lists, copies and unpacks dependencies.
+    task: Manage dependencies
+    category: build
+    maintainer: core
+    personas: [app-developer, build-engineer]
+    version: 3.11.0
+    docs: https://maven.apache.org/plugins/maven-dependency-plugin/
+    source: https://github.com/apache/maven-dependency-plugin
+
+  - name: maven-deploy-plugin
+    summary: Deploys the built artifact to a remote repository.
+    task: Publish a release
+    category: packaging
+    maintainer: core
+    personas: [build-engineer, release-manager]
+    version: 3.2.0
+    docs: https://maven.apache.org/plugins/maven-deploy-plugin/
+    source: https://github.com/apache/maven-deploy-plugin
 
   - name: versions-maven-plugin
     summary: Reports and updates dependency and plugin versions.
     task: Check updates
     category: quality
     maintainer: mojohaus
-    version: 2.18.0
+    personas: [app-developer, build-engineer, release-manager]
+    version: 2.26.0
     docs: https://www.mojohaus.org/versions/versions-maven-plugin/
     source: https://github.com/mojohaus/versions
+    keywords: [dependencies]
 
   - name: jacoco-maven-plugin
     summary: Measures test code coverage and writes reports.
     task: Measure coverage
     category: testing
     maintainer: community
+    personas: [app-developer, library-author, build-engineer]
     version: 0.8.16
     docs: https://www.jacoco.org/jacoco/trunk/doc/maven.html
     source: https://github.com/jacoco/jacoco
-    keywords:
-      - coverage
-      - tests
+    keywords: [coverage, run tests]
+
+  - name: maven-eclipse-plugin
+    summary: Generated Eclipse project files — use your IDE’s Maven import.
+    task: Set up an IDE
+    category: build
+    maintainer: core
+    personas: [app-developer]
+    version: "2.10"
+    docs: https://maven.apache.org/plugins/maven-eclipse-plugin/
+    source: https://svn.apache.org/repos/asf/maven/plugins/tags/maven-eclipse-plugin-2.10/
+    security: not-scanned
+    retired: true
