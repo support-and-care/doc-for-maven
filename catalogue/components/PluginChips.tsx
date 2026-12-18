@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import type { Plugin } from "@/lib/catalogue";
+import { type Plugin, pluginHref } from "@/lib/catalogue";
 import { cn } from "@/lib/utils";
 import securityOkDot from "@/app/assets/security-ok-dot.svg";
 import securityPendingDot from "@/app/assets/security-pending-dot.svg";
@@ -58,9 +59,9 @@ export function OpenLink({ plugin }: { plugin: Plugin }) {
       variant="outline"
       className="h-auto w-8 shrink-0 rounded-full bg-card py-1.5 text-sm text-brand hover:border-brand hover:bg-brand-tint hover:text-brand"
     >
-      <a href={plugin.docs} aria-label={`Open the ${plugin.name} documentation`}>
+      <Link href={pluginHref(plugin.name)} aria-label={`Open the ${plugin.name} page`}>
         →
-      </a>
+      </Link>
     </Button>
   );
 }

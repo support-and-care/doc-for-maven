@@ -1,4 +1,5 @@
-import type { Plugin } from "@/lib/catalogue";
+import Link from "next/link";
+import { type Plugin, pluginHref } from "@/lib/catalogue";
 import { cn } from "@/lib/utils";
 import { MaintainerPill } from "./MaintainerPill";
 import { OpenLink, RetiredTag, SecurityChip, VersionChip } from "./PluginChips";
@@ -20,9 +21,9 @@ export function PluginRow({ plugin }: { plugin: Plugin }) {
               retired && "text-muted-foreground line-through",
             )}
           >
-            <a href={plugin.docs} className="hover:text-brand">
+            <Link href={pluginHref(plugin.name)} className="hover:text-brand">
               {plugin.name}
-            </a>
+            </Link>
           </h3>
           {retired && <RetiredTag />}
         </div>

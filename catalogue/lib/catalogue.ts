@@ -11,21 +11,63 @@ export type Persona = "app-developer" | "library-author" | "build-engineer" | "r
 // Plugins without a scan result show as pending.
 export type SecurityStatus = "ok" | "pending" | "not-scanned";
 
+// A situation where another tool fits better, and the tool to use instead.
+export type Alternative = {
+  text: string;
+  use?: string;
+};
+
+export type Guide = {
+  title: string;
+  url: string;
+};
+
+// One <execution> of the pom.xml snippet.
+export type Execution = {
+  phase?: string;
+  goals: string[];
+};
+
+// The pom.xml snippet and the command shown on the plugin page.
+export type Quickstart = {
+  executions?: Execution[];
+  configuration?: Record<string, string | number | boolean>;
+  command: string;
+  note?: string;
+};
+
 export type Plugin = {
   name: string;
+  groupId: string;
   summary: string;
+  description?: string;
   task: string;
   category: CategoryId;
   maintainer: Maintainer;
+  organization?: string;
   personas?: Persona[];
   version: string;
+  // YYYY-MM-DD; YAML may hand over a Date.
+  released?: string | Date;
   docs: string;
   source: string;
+  issues?: string;
   keywords?: string[];
   security?: SecurityStatus;
+  securityReport?: string;
   // No longer maintained: shown struck through, hidden unless asked for.
   retired?: boolean;
+  useWhen?: string[];
+  avoidWhen?: Alternative[];
+  guides?: Guide[];
+  quickstart?: Quickstart;
+  related?: string[];
 };
+
+// Page of one plugin in the catalogue.
+export function pluginHref(name: string): string {
+  return `/plugins/${name}`;
+}
 
 export type Category = {
   id: CategoryId;
@@ -41,6 +83,17 @@ export const CATEGORIES: Category[] = [
 ];
 
 export const MAINTAINERS: Maintainer[] = ["core", "mojohaus", "community"];
+
+// Who stands behind each maintainer value; community plugins name their own.
+const ORGANIZATIONS: Record<Maintainer, string> = {
+  core: "Apache Maven project",
+  mojohaus: "MojoHaus project",
+  community: "Community project",
+};
+
+export function organizationOf(plugin: Plugin): string {
+  return plugin.organization ?? ORGANIZATIONS[plugin.maintainer];
+}
 
 export const PERSONAS: { id: Persona; label: string }[] = [
   { id: "app-developer", label: "App developer" },

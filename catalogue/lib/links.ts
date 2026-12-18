@@ -6,6 +6,7 @@ export const links = {
   docs: "https://support-and-care.github.io/doc-for-maven/",
   repository: REPOSITORY,
   addPlugin: `${REPOSITORY}/blob/main/data/plugins.yaml`,
+  editPlugins: `${REPOSITORY}/edit/main/data/plugins.yaml`,
   suggestChange: `${REPOSITORY}/issues/new`,
 };
 

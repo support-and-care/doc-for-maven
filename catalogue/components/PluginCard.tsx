@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { Card } from "@/components/ui/card";
-import { type Plugin, shortName } from "@/lib/catalogue";
+import { type Plugin, pluginHref, shortName } from "@/lib/catalogue";
 import { cn } from "@/lib/utils";
 import { categoryStyles } from "./categoryStyles";
 import { MaintainerPill } from "./MaintainerPill";
@@ -23,9 +24,9 @@ export function PluginCard({ plugin }: { plugin: Plugin }) {
           {glyph}
         </span>
         <h3 className="min-w-0 flex-1 truncate font-mono text-sm font-bold">
-          <a href={plugin.docs} className="hover:text-brand">
+          <Link href={pluginHref(plugin.name)} className="hover:text-brand">
             {plugin.name}
-          </a>
+          </Link>
         </h3>
         <MaintainerPill maintainer={plugin.maintainer} />
       </div>

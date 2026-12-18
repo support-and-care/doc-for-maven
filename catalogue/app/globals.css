@@ -123,6 +123,7 @@
   --shadow-checkbox: 0 1px 4px 0 #dd552c59;
   --shadow-search-button: inset 0 1px 0 0 #ffffff2e, 0 2px 6px 0 #0a1a3340;
   --shadow-mark: 0 4px 10px -2px #dd552c59;
+  --shadow-code: 0 18px 40px -14px #0a1a3338, 0 2px 4px 0 #0a1a3314;
 }
 
 :root {

@@ -4,8 +4,6 @@ import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import bandGlowBlue from "@/app/assets/band-glow-blue.svg";
-import bandGlowOrange from "@/app/assets/band-glow-orange.svg";
 import eyebrowDot from "@/app/assets/eyebrow-dot.svg";
 import searchIcon from "@/app/assets/search-icon.svg";
 import {
@@ -18,6 +16,7 @@ import {
   popularTasks,
 } from "@/lib/catalogue";
 import { cn } from "@/lib/utils";
+import { BandBackground } from "./BandBackground";
 import { FilterItem } from "./FilterItem";
 import { listColumns, PluginRow } from "./PluginRow";
 
@@ -102,24 +101,7 @@ export function PluginDirectory({ plugins }: PluginDirectoryProps) {
         aria-labelledby="directory-title"
         className="relative flex flex-col gap-8 overflow-hidden bg-band px-5 py-12 md:px-12 lg:flex-row lg:items-center lg:gap-12"
       >
-        {/* Glow positions follow the 1440px frame, anchored to the centre. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <Image
-            src={bandGlowBlue}
-            alt=""
-            unoptimized
-            priority
-            className="absolute top-[-260px] left-1/2 max-w-none"
-          />
-          <Image
-            src={bandGlowOrange}
-            alt=""
-            unoptimized
-            priority
-            className="absolute top-[-500px] left-[calc(50%-1100px)] max-w-none"
-          />
-          <div className="absolute inset-0 bg-hero-grid" />
-        </div>
+        <BandBackground blueGlowTop="top-[-260px]" />
 
         <div className="relative flex flex-col items-start gap-3">
           <p className="inline-flex items-center gap-2 rounded-full border border-on-dark-overlay-line bg-on-dark-overlay px-3.5 py-1.5 font-mono text-xs font-medium tracking-[0.24px] text-on-dark-strong">
