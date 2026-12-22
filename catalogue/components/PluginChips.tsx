@@ -1,7 +1,5 @@
-import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { type Plugin, pluginHref } from "@/lib/catalogue";
+import type { Plugin } from "@/lib/catalogue";
 import { cn } from "@/lib/utils";
 import securityOkDot from "@/app/assets/security-ok-dot.svg";
 import securityPendingDot from "@/app/assets/security-pending-dot.svg";
@@ -52,17 +50,16 @@ export function SecurityChip({ status = "pending" }: { status?: Plugin["security
   );
 }
 
-export function OpenLink({ plugin }: { plugin: Plugin }) {
+// The arrow at the end of a plugin card or row. The whole card is the link,
+// so the arrow is only a cue: it lights up when the card is hovered or focused.
+export function OpenArrow() {
   return (
-    <Button
-      asChild
-      variant="outline"
-      className="h-auto w-8 shrink-0 rounded-full bg-card py-1.5 text-sm text-brand hover:border-brand hover:bg-brand-tint hover:text-brand"
+    <span
+      aria-hidden="true"
+      className="flex h-auto w-8 shrink-0 items-center justify-center rounded-full border bg-card py-1.5 text-sm text-brand transition-colors group-hover:border-brand group-hover:bg-brand-tint group-has-focus-visible:border-brand group-has-focus-visible:bg-brand-tint"
     >
-      <Link href={pluginHref(plugin.name)} aria-label={`Open the ${plugin.name} page`}>
-        →
-      </Link>
-    </Button>
+      →
+    </span>
   );
 }
 

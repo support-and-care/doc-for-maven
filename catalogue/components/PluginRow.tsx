@@ -2,7 +2,7 @@ import Link from "next/link";
 import { type Plugin, pluginHref } from "@/lib/catalogue";
 import { cn } from "@/lib/utils";
 import { MaintainerPill } from "./MaintainerPill";
-import { OpenLink, RetiredTag, SecurityChip, VersionChip } from "./PluginChips";
+import { OpenArrow, RetiredTag, SecurityChip, VersionChip } from "./PluginChips";
 
 // Column widths shared by the column labels and every row.
 export const listColumns = "md:grid md:grid-cols-[minmax(0,1fr)_120px_96px_150px_32px] md:items-center md:gap-6";
@@ -12,7 +12,12 @@ export function PluginRow({ plugin }: { plugin: Plugin }) {
   const retired = plugin.retired === true;
 
   return (
-    <li className={cn("flex flex-col gap-3 border-b px-7 py-5 last:border-b-0", listColumns)}>
+    <li
+      className={cn(
+        "group relative flex flex-col gap-3 border-b px-7 py-5 transition-colors last:border-b-0 hover:bg-secondary/50",
+        listColumns,
+      )}
+    >
       <div className="flex min-w-0 flex-col gap-1">
         <div className="flex flex-wrap items-center gap-2.5">
           <h3
@@ -21,7 +26,11 @@ export function PluginRow({ plugin }: { plugin: Plugin }) {
               retired && "text-muted-foreground line-through",
             )}
           >
-            <Link href={pluginHref(plugin.name)} className="hover:text-brand">
+            {/* The link covers the whole row, so the row is one click target. */}
+            <Link
+              href={pluginHref(plugin.name)}
+              className="group-hover:text-brand after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
+            >
               {plugin.name}
             </Link>
           </h3>
@@ -42,7 +51,7 @@ export function PluginRow({ plugin }: { plugin: Plugin }) {
           <SecurityChip status={plugin.security} />
         </div>
         <div className="ml-auto md:ml-0">
-          <OpenLink plugin={plugin} />
+          <OpenArrow />
         </div>
       </div>
     </li>

@@ -4,14 +4,14 @@ import { type Plugin, pluginHref, shortName } from "@/lib/catalogue";
 import { cn } from "@/lib/utils";
 import { categoryStyles } from "./categoryStyles";
 import { MaintainerPill } from "./MaintainerPill";
-import { OpenLink, SecurityChip, VersionChip } from "./PluginChips";
+import { OpenArrow, SecurityChip, VersionChip } from "./PluginChips";
 
 export function PluginCard({ plugin }: { plugin: Plugin }) {
   const glyph = shortName(plugin.name).charAt(0).toUpperCase();
   const category = categoryStyles[plugin.category];
 
   return (
-    <Card className="min-w-0 gap-4 rounded-2xl border p-6 shadow-card ring-0">
+    <Card className="group relative min-w-0 gap-4 rounded-2xl border p-6 shadow-card ring-0 transition-colors hover:border-border-strong">
       <div className="flex items-center gap-3">
         <span
           aria-hidden="true"
@@ -24,7 +24,11 @@ export function PluginCard({ plugin }: { plugin: Plugin }) {
           {glyph}
         </span>
         <h3 className="min-w-0 flex-1 truncate font-mono text-sm font-bold">
-          <Link href={pluginHref(plugin.name)} className="hover:text-brand">
+          {/* The link covers the whole card, so the card is one click target. */}
+          <Link
+            href={pluginHref(plugin.name)}
+            className="group-hover:text-brand after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
+          >
             {plugin.name}
           </Link>
         </h3>
@@ -39,7 +43,7 @@ export function PluginCard({ plugin }: { plugin: Plugin }) {
         <VersionChip version={plugin.version} />
         <SecurityChip status={plugin.security} />
         <span className="ml-auto">
-          <OpenLink plugin={plugin} />
+          <OpenArrow />
         </span>
       </div>
     </Card>
