@@ -101,12 +101,14 @@ Then set the version range of the JDK you want in the `toolchain.jdk.version` pr
 
 The range `[25,)` stands for JDK 25 or later.
 To get exactly JDK 25, use `[25,26)`.
+To restrict the selection to one vendor, set the `toolchain.jdk.vendor` property to that name, for example `Eclipse Adoptium` for Temurin.
 
 The `select-jdk-toolchain` goal detects the JDKs that are installed on the machine by itself.
 It looks in well-known installation directories, for example those of [SDKMAN!](https://sdkman.io/) and [mise](https://mise.jdx.dev/), and at environment variables such as `JAVA25_HOME`.
 Among the JDKs that match the version range it prefers LTS versions.
 Plugins that support toolchains, among them the compiler plugin, Surefire, Failsafe and the [Javadoc plugin](https://maven.apache.org/plugins/maven-javadoc-plugin/), then use the tools of the selected JDK instead of those of the JDK that runs Maven.
 If the JDK that runs Maven already matches the range, the goal selects no toolchain and the build proceeds as usual.
+If no installed JDK matches, the goal fails the build.
 
 The plugin's older `toolchain` goal doesn't detect anything.
 Instead, it selects from the JDKs declared in `~/.m2/toolchains.xml`, so every developer machine and CI runner needs that file with the correct paths in it.
@@ -117,9 +119,6 @@ To see which JDKs the plugin finds on your machine, run:
 ```bash
 mvn toolchains:display-discovered-jdk-toolchains
 ```
-
-The output includes the vendor of each JDK.
-To restrict the selection to one vendor, set the `toolchain.jdk.vendor` property to that name, for example `Eclipse Adoptium` for Temurin.
 
 ## Conclusion
 
