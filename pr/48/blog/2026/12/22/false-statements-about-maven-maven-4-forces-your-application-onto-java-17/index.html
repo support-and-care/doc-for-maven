@@ -5370,20 +5370,20 @@ Add its <code>select-jdk-toolchain</code> goal to the build:</p>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nt">&lt;/properties&gt;</span>
 </span></code></pre></div>
 <p>The range <code>[25,)</code> stands for JDK 25 or later.
-To get exactly JDK 25, use <code>[25,26)</code>.</p>
+To get exactly JDK 25, use <code>[25,26)</code>.
+To restrict the selection to one vendor, set the <code>toolchain.jdk.vendor</code> property to that name, for example <code>Eclipse Adoptium</code> for Temurin.</p>
 <p>The <code>select-jdk-toolchain</code> goal detects the JDKs that are installed on the machine by itself.
 It looks in well-known installation directories, for example those of <a href="https://sdkman.io/">SDKMAN!</a> and <a href="https://mise.jdx.dev/">mise</a>, and at environment variables such as <code>JAVA25_HOME</code>.
 Among the JDKs that match the version range it prefers LTS versions.
 Plugins that support toolchains, among them the compiler plugin, Surefire, Failsafe and the <a href="https://maven.apache.org/plugins/maven-javadoc-plugin/">Javadoc plugin</a>, then use the tools of the selected JDK instead of those of the JDK that runs Maven.
-If the JDK that runs Maven already matches the range, the goal selects no toolchain and the build proceeds as usual.</p>
+If the JDK that runs Maven already matches the range, the goal selects no toolchain and the build proceeds as usual.
+If no installed JDK matches, the goal fails the build.</p>
 <p>The plugin's older <code>toolchain</code> goal doesn't detect anything.
 Instead, it selects from the JDKs declared in <code>~/.m2/toolchains.xml</code>, so every developer machine and CI runner needs that file with the correct paths in it.
 With <code>select-jdk-toolchain</code>, available since version 3.2.0 of the plugin, the configuration in the POM is enough as long as a matching JDK is installed in a well-known location.</p>
 <p>To see which JDKs the plugin finds on your machine, run:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>mvn<span class="w"> </span>toolchains:display-discovered-jdk-toolchains
 </span></code></pre></div>
-<p>The output includes the vendor of each JDK.
-To restrict the selection to one vendor, set the <code>toolchain.jdk.vendor</code> property to that name, for example <code>Eclipse Adoptium</code> for Temurin.</p>
 <h2 id="conclusion">Conclusion<a class="headerlink" href="#conclusion" title="Permanent link">&para;</a></h2>
 <p>The JDK that runs Maven doesn't need to match the Java version of your application.
 The <code>maven.compiler.release</code> property decides which Java version your classes are compiled for, and <code>maven.compiler.testRelease</code> does the same for your tests.
