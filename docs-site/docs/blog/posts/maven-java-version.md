@@ -118,6 +118,9 @@ To see which JDKs the plugin finds on your machine, run:
 mvn toolchains:display-discovered-jdk-toolchains
 ```
 
+The output includes the vendor of each JDK.
+To restrict the selection to one vendor, set the `toolchain.jdk.vendor` property to that name, for example `Eclipse Adoptium` for Temurin.
+
 ## Conclusion
 
 The JDK that runs Maven doesn't need to match the Java version of your application.
