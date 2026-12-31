@@ -1,24 +1,212 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Theme from the Figma file "Maven Catalogue Plugins Design".
+ * The shadcn/ui tokens (background, primary, border, ...) are mapped to the
+ * design's colours in :root; the design's own colours are Tailwind colours
+ * below, so they work as utilities such as bg-brand or text-on-dark-muted.
+ */
+
+/*
+ * The design has no dark mode. Dark styles apply only inside an element with
+ * the "dark" class, never because the visitor's system is set to dark mode.
+ */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Fonts are loaded by next/font in app/layout.tsx. */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* shadcn/ui semantic tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@theme {
+  /* The design uses the font's normal line height unless it sets one. */
+  --text-xs--line-height: normal;
+  --text-sm--line-height: normal;
+  --text-base--line-height: normal;
+
+  /* Text */
+  --color-subtle: #4b5262;
+
+  /* Brand accent (Maven orange) */
+  --color-brand: #dd552c;
+  --color-brand-secondary: #f79a23;
+  --color-brand-tint: #fcf1ee;
+
+  /* Borders */
+  --color-border-strong: #cfc9bf;
+
+  /* Dark surfaces: hero, search button, footer */
+  --color-navy: #0a1a33;
+  --color-navy-light: #1a2b47;
+  --color-hero-top: #0a1a33;
+  --color-hero-bottom: #003063;
+  --color-on-dark: #ffffff;
+  --color-on-dark-strong: #e6ecf4;
+  --color-on-dark-secondary: #9daec6;
+  --color-on-dark-muted: #6f84a3;
+  --color-on-dark-border: #233147;
+  --color-on-dark-overlay: #ffffff0a;
+  --color-on-dark-overlay-line: #ffffff2e;
+  --color-on-dark-grid: #ffffff12;
+
+  /* Categories: tile background and glyph colour */
+  --color-category-build: #fbe6de;
+  --color-category-build-glyph: #dd552c;
+  --color-category-testing: #e3ecf7;
+  --color-category-testing-glyph: #2f6db5;
+  --color-category-packaging: #e8edf4;
+  --color-category-packaging-glyph: #51627a;
+  --color-category-quality: #ece8f8;
+  --color-category-quality-glyph: #6a55c2;
+
+  /* "Maintained by" pills */
+  --color-pill-core: #003063;
+  --color-pill-mojohaus: #fdebc8;
+  --color-pill-mojohaus-line: #f6d597;
+  --color-pill-mojohaus-text: #8a5300;
+
+  /* "Retired" tag */
+  --color-retired: #f2c16b;
+  --color-retired-tint: #fef3c7;
+  --color-retired-text: #8a5300;
+
+  /* Security chip */
+  --color-security-ok: #e9f7ef;
+  --color-security-ok-line: #bfe6cf;
+  --color-security-ok-text: #1c7a45;
+
+  /* Effects */
+  --shadow-card: 0 10px 28px -8px #0a1a3312, 0 1px 2px 0 #0a1a330d;
+  --shadow-chip: 0 1px 2px 0 #0a1a330a;
+  --shadow-search:
+    0 28px 60px -16px #0a1a3342, 0 2px 4px 0 #0a1a3314, 0 0 36px 0 #dd552c24,
+    0 0 0 5px #dd552c29;
+  --shadow-search-focus:
+    0 28px 60px -16px #0a1a3342, 0 2px 4px 0 #0a1a3314, 0 0 36px 0 #dd552c40,
+    0 0 0 5px #dd552c59;
+  --shadow-band-search: 0 16px 40px -12px #00000040, 0 0 28px 0 #dd552c29, 0 0 0 4px #dd552c2e;
+  --shadow-band-search-focus: 0 16px 40px -12px #00000040, 0 0 28px 0 #dd552c40, 0 0 0 4px #dd552c59;
+  --shadow-checkbox: 0 1px 4px 0 #dd552c59;
+  --shadow-search-button: inset 0 1px 0 0 #ffffff2e, 0 2px 6px 0 #0a1a3340;
+  --shadow-mark: 0 4px 10px -2px #dd552c59;
+}
+
 :root {
-  --font-sans: system-ui, sans-serif;
-  --font-mono: ui-monospace, monospace;
-  --color-muted: #666;
+  --background: #fbfaf8;
+  --foreground: #0f1b2d;
+  --card: #ffffff;
+  --card-foreground: #0f1b2d;
+  --popover: #ffffff;
+  --popover-foreground: #0f1b2d;
+  --primary: #0a1a33;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f1ec;
+  --secondary-foreground: #0f1b2d;
+  --muted: #f4f1ec;
+  --muted-foreground: #8a8f99;
+  --accent: #fcf1ee;
+  --accent-foreground: #dd552c;
+  --destructive: #c0392b;
+  --destructive-foreground: #ffffff;
+  --border: #eeeae3;
+  --input: #eeeae3;
+  --ring: #dd552c;
+  --radius: 0.625rem;
 }
 
-body {
-  font-family: var(--font-sans);
-  max-width: 800px;
-  margin: 2rem auto;
-  padding: 0 1rem;
+/* Logo mark: orange-to-amber square. */
+@utility bg-mark {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-brand-secondary) 0%,
+    var(--color-brand) 100%
+  );
 }
 
-.plugin {
-  margin-bottom: 1rem;
+@utility bg-hero {
+  background-image: linear-gradient(
+    169.36deg,
+    var(--color-hero-top) 0%,
+    var(--color-hero-bottom) 100%
+  );
 }
 
-.plugin-name {
-  font-family: var(--font-mono);
+/* Title band of the catalogue page: same colours, slightly different angle. */
+@utility bg-band {
+  background-image: linear-gradient(
+    170deg,
+    var(--color-hero-top) 0%,
+    var(--color-hero-bottom) 100%
+  );
 }
 
-.muted {
-  color: var(--color-muted);
+/* Filter panel: a drop shadow that follows its rounded corners. */
+@utility drop-shadow-rail {
+  filter: drop-shadow(0 10px 14px #0a1a3312) drop-shadow(0 1px 1px #0a1a330d);
+}
+
+/* 40px grid that fades out towards the edges of the hero. */
+@utility bg-hero-grid {
+  background-image:
+    linear-gradient(to right, var(--color-on-dark-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-on-dark-grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: url("./assets/grid-fade-mask.svg");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    line-height: normal;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
 }
