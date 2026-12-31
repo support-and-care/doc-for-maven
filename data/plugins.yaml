@@ -1,0 +1,453 @@
+# Plugins listed in the Maven Plugin Catalogue.
+# The catalogue shows them in this order: roughly the order of the build
+# lifecycle. To add a plugin, add an entry to this list.
+#
+# Fields:
+#   name          artifact ID
+#   groupId       group ID
+#   summary       one sentence: what the plugin does
+#   description   optional: two or three sentences for the plugin page;
+#                 the summary is used when left out
+#   task          what you want to get done, in plain words (used by the search)
+#   category      build | testing | packaging | quality
+#   maintainer    core | mojohaus | community
+#   organization  optional: who maintains it, when maintainer is community
+#   personas      who reaches for it: app-developer | library-author |
+#                 build-engineer | release-manager
+#   version       latest stable version on Maven Central
+#   released      release date of that version (YYYY-MM-DD)
+#   docs          documentation URL
+#   source        source code URL
+#   issues        optional: issue tracker URL
+#   keywords      optional: extra search words
+#   security      optional: ok (last scan found no known CVEs) | pending |
+#                 not-scanned; pending when left out
+#   securityReport  optional: URL of the security scan report
+#   retired       optional: true when the plugin is no longer maintained
+#
+# Plugin page (all optional):
+#   useWhen       situations where the plugin is the right choice
+#   avoidWhen     situations where another tool fits better:
+#                 text, and use: the plugin to reach for instead
+#   guides        links to how-to pages: title and url
+#   quickstart    the pom.xml snippet and the command to run:
+#                   executions     optional: phase and goals to bind
+#                   configuration  optional: plugin parameters (name: value)
+#                   command        the command to run
+#                   note           optional: what the command produces
+#   related       names of other plugins in this file
+
+plugins:
+
+  - name: maven-compiler-plugin
+    groupId: org.apache.maven.plugins
+    summary: Compiles the project's Java sources.
+    description: >-
+      Compiles the main and test Java sources of the project with the JDK's
+      compiler. Set the Java release here to build for an older Java version
+      than the one Maven runs on.
+    task: Compile code
+    category: build
+    maintainer: core
+    personas: [app-developer, library-author, build-engineer]
+    version: 3.16.0
+    released: 2026-08-30
+    docs: https://maven.apache.org/plugins/maven-compiler-plugin/
+    source: https://github.com/apache/maven-compiler-plugin
+    issues: https://github.com/apache/maven-compiler-plugin/issues
+    useWhen:
+      - Every Java project uses it; Maven runs it in the compile phase.
+      - You need to target a Java release or pass options to javac.
+    avoidWhen:
+      - text: Your sources are Kotlin or Scala
+        use: the language's own Maven plugin
+    guides:
+      - title: Setting the Java release
+        url: https://maven.apache.org/plugins/maven-compiler-plugin/examples/set-compiler-release.html
+      - title: Compiling with a different JDK
+        url: https://maven.apache.org/plugins/maven-compiler-plugin/examples/compile-using-different-jdk.html
+      - title: Passing compiler arguments
+        url: https://maven.apache.org/plugins/maven-compiler-plugin/examples/pass-compiler-arguments.html
+    quickstart:
+      configuration:
+        release: 21
+      command: mvn compile
+      note: the classes are written to target/classes.
+    related: [maven-enforcer-plugin, maven-surefire-plugin]
+
+  - name: maven-surefire-plugin
+    groupId: org.apache.maven.plugins
+    summary: Runs unit tests in the test phase.
+    description: >-
+      Runs the project's unit tests in the test phase and writes the results
+      to text and XML reports. It supports JUnit 4, JUnit 5 (JUnit Platform)
+      and TestNG.
+    task: Run tests
+    category: testing
+    maintainer: core
+    personas: [app-developer, library-author, build-engineer]
+    version: 3.7.0
+    released: 2026-12-10
+    docs: https://maven.apache.org/surefire/maven-surefire-plugin/
+    source: https://github.com/apache/maven-surefire
+    issues: https://github.com/apache/maven-surefire/issues
+    useWhen:
+      - You run unit tests as part of every build.
+      - You want to run one test class or method from the command line.
+    avoidWhen:
+      - text: The tests need the packaged application or running services
+        use: maven-failsafe-plugin
+    guides:
+      - title: Running a single test
+        url: https://maven.apache.org/surefire/maven-surefire-plugin/examples/single-test.html
+      - title: Including and excluding tests
+        url: https://maven.apache.org/surefire/maven-surefire-plugin/examples/inclusion-exclusion.html
+      - title: Using JUnit 5 Platform
+        url: https://maven.apache.org/surefire/maven-surefire-plugin/examples/junit-platform.html
+      - title: Forking and parallel execution
+        url: https://maven.apache.org/surefire/maven-surefire-plugin/examples/fork-options-and-parallel-execution.html
+    quickstart:
+      command: mvn test
+      note: the reports are written to target/surefire-reports.
+    related: [maven-failsafe-plugin, jacoco-maven-plugin]
+
+  - name: maven-failsafe-plugin
+    groupId: org.apache.maven.plugins
+    summary: Runs integration tests without failing the build early.
+    description: >-
+      Runs integration tests in the integration-test phase. A failing test does
+      not stop the build there, so the post-integration-test phase can still
+      shut down servers and containers; the verify goal then fails the build.
+    task: Run tests
+    category: testing
+    maintainer: core
+    personas: [app-developer, build-engineer]
+    version: 3.7.0
+    released: 2026-12-10
+    docs: https://maven.apache.org/surefire/maven-failsafe-plugin/
+    source: https://github.com/apache/maven-surefire
+    issues: https://github.com/apache/maven-surefire/issues
+    keywords: [integration]
+    useWhen:
+      - Tests need the packaged JAR, a database or a running server.
+      - Environments must be torn down even when a test fails.
+    avoidWhen:
+      - text: The tests are plain unit tests
+        use: maven-surefire-plugin
+    guides:
+      - title: Usage
+        url: https://maven.apache.org/surefire/maven-failsafe-plugin/usage.html
+      - title: Including and excluding tests
+        url: https://maven.apache.org/surefire/maven-failsafe-plugin/examples/inclusion-exclusion.html
+      - title: Running a single test
+        url: https://maven.apache.org/surefire/maven-failsafe-plugin/examples/single-test.html
+    quickstart:
+      executions:
+        - goals: [integration-test, verify]
+      command: mvn verify
+      note: runs classes named *IT after the package phase.
+    related: [maven-surefire-plugin, jacoco-maven-plugin]
+
+  - name: maven-jar-plugin
+    groupId: org.apache.maven.plugins
+    summary: Builds a JAR from compiled classes and resources.
+    description: >-
+      Packages the compiled classes and resources of the project into a JAR in
+      the package phase, and writes its manifest. Maven uses it for every
+      project with jar packaging.
+    task: Package a JAR
+    category: packaging
+    maintainer: core
+    personas: [app-developer, library-author]
+    version: 3.5.1
+    released: 2026-07-19
+    docs: https://maven.apache.org/plugins/maven-jar-plugin/
+    source: https://github.com/apache/maven-jar-plugin
+    issues: https://github.com/apache/maven-jar-plugin/issues
+    useWhen:
+      - You publish a library JAR with only your own classes.
+      - You need a custom manifest or a separate test JAR.
+    avoidWhen:
+      - text: The JAR must include its dependencies
+        use: maven-shade-plugin
+    guides:
+      - title: Customizing the manifest
+        url: https://maven.apache.org/plugins/maven-jar-plugin/examples/manifest-customization.html
+      - title: Including and excluding content
+        url: https://maven.apache.org/plugins/maven-jar-plugin/examples/include-exclude.html
+      - title: Creating a test JAR
+        url: https://maven.apache.org/plugins/maven-jar-plugin/examples/create-test-jar.html
+    quickstart:
+      command: mvn package
+      note: the JAR is written to target/.
+    related: [maven-shade-plugin, maven-javadoc-plugin]
+
+  - name: maven-shade-plugin
+    groupId: org.apache.maven.plugins
+    summary: Builds an uber-JAR with dependencies; can relocate packages.
+    description: >-
+      Packages the artifact together with its dependencies into a single
+      uber-JAR, and can relocate (rename) the packages of selected dependencies
+      to avoid classpath clashes.
+    task: Package a JAR
+    category: packaging
+    maintainer: core
+    personas: [app-developer, library-author]
+    version: 3.6.2
+    released: 2026-03-02
+    docs: https://maven.apache.org/plugins/maven-shade-plugin/
+    source: https://github.com/apache/maven-shade-plugin
+    issues: https://github.com/apache/maven-shade-plugin/issues
+    useWhen:
+      - You ship a standalone or executable JAR with every dependency inside.
+      - A bundled library clashes with another version - relocate its packages.
+    avoidWhen:
+      - text: You publish a plain library JAR
+        use: maven-jar-plugin
+      - text: You want a zip / tar distribution
+        use: maven-assembly-plugin
+    guides:
+      - title: Uber-JAR contents
+        url: https://maven.apache.org/plugins/maven-shade-plugin/examples/includes-excludes.html
+      - title: Relocating classes
+        url: https://maven.apache.org/plugins/maven-shade-plugin/examples/class-relocation.html
+      - title: Executable JAR
+        url: https://maven.apache.org/plugins/maven-shade-plugin/examples/executable-jar.html
+      - title: Resource transformers
+        url: https://maven.apache.org/plugins/maven-shade-plugin/examples/resource-transformers.html
+    quickstart:
+      executions:
+        - phase: package
+          goals: [shade]
+      command: mvn package
+      note: the shaded JAR replaces the main artifact; the original is kept as original-*.jar.
+    related: [maven-jar-plugin, maven-dependency-plugin]
+
+  - name: maven-enforcer-plugin
+    groupId: org.apache.maven.plugins
+    summary: "Enforces rules: Java/Maven versions, banned deps, convergence."
+    description: >-
+      Checks rules at the start of the build and fails it when one is broken:
+      the Java and Maven versions in use, banned dependencies, dependency
+      convergence and more.
+    task: Enforce build rules
+    category: quality
+    maintainer: core
+    personas: [library-author, build-engineer]
+    version: 3.7.0
+    released: 2026-10-26
+    docs: https://maven.apache.org/enforcer/maven-enforcer-plugin/
+    source: https://github.com/apache/maven-enforcer
+    issues: https://github.com/apache/maven-enforcer/issues
+    useWhen:
+      - Every developer and CI job must build with the same Java and Maven.
+      - Some dependencies must never reach the build.
+    avoidWhen:
+      - text: You want to see which dependency versions are outdated
+        use: versions-maven-plugin
+    guides:
+      - title: Built-in rules
+        url: https://maven.apache.org/enforcer/enforcer-rules/index.html
+      - title: Require a Java version
+        url: https://maven.apache.org/enforcer/enforcer-rules/requireJavaVersion.html
+      - title: Dependency convergence
+        url: https://maven.apache.org/enforcer/enforcer-rules/dependencyConvergence.html
+      - title: Banned dependencies
+        url: https://maven.apache.org/enforcer/enforcer-rules/bannedDependencies.html
+    quickstart:
+      executions:
+        - goals: [enforce]
+      command: mvn validate
+      note: add the rules to check under <configuration><rules>.
+    related: [versions-maven-plugin, maven-dependency-plugin]
+
+  - name: maven-javadoc-plugin
+    groupId: org.apache.maven.plugins
+    summary: Generates Javadoc API docs and javadoc JARs.
+    description: >-
+      Generates the Javadoc API documentation of the project, as a site report
+      or as a -javadoc JAR to publish next to the main artifact. Maven Central
+      requires that JAR for every library.
+    task: Generate docs
+    category: packaging
+    maintainer: core
+    personas: [library-author, release-manager]
+    version: 3.12.0
+    released: 2025-09-16
+    docs: https://maven.apache.org/plugins/maven-javadoc-plugin/
+    source: https://github.com/apache/maven-javadoc-plugin
+    issues: https://github.com/apache/maven-javadoc-plugin/issues
+    useWhen:
+      - You publish a library to Maven Central.
+      - You want API docs for a multi-module project in one place.
+    guides:
+      - title: Aggregating modules
+        url: https://maven.apache.org/plugins/maven-javadoc-plugin/examples/aggregate.html
+      - title: Linking to other API docs
+        url: https://maven.apache.org/plugins/maven-javadoc-plugin/examples/links-configuration.html
+      - title: Excluding packages
+        url: https://maven.apache.org/plugins/maven-javadoc-plugin/examples/exclude-package-names.html
+    quickstart:
+      executions:
+        - goals: [jar]
+      command: mvn package
+      note: the docs are attached next to the main JAR as *-javadoc.jar.
+    related: [maven-jar-plugin, maven-deploy-plugin]
+
+  - name: maven-dependency-plugin
+    groupId: org.apache.maven.plugins
+    summary: Analyzes, lists, copies and unpacks dependencies.
+    description: >-
+      Shows where every dependency comes from, finds dependencies that are
+      used but not declared (and the reverse), and copies or unpacks
+      artifacts into the build directory.
+    task: Manage dependencies
+    category: build
+    maintainer: core
+    personas: [app-developer, build-engineer]
+    version: 3.11.0
+    released: 2026-05-24
+    docs: https://maven.apache.org/plugins/maven-dependency-plugin/
+    source: https://github.com/apache/maven-dependency-plugin
+    issues: https://github.com/apache/maven-dependency-plugin/issues
+    useWhen:
+      - You need to know which dependency pulls in a library.
+      - You want to clean up unused or undeclared dependencies.
+    avoidWhen:
+      - text: You want newer versions of your dependencies
+        use: versions-maven-plugin
+    guides:
+      - title: Dependency tree
+        url: https://maven.apache.org/plugins/maven-dependency-plugin/tree-mojo.html
+      - title: Filtering the tree
+        url: https://maven.apache.org/plugins/maven-dependency-plugin/examples/filtering-the-dependency-tree.html
+      - title: Analyzing dependencies
+        url: https://maven.apache.org/plugins/maven-dependency-plugin/analyze-mojo.html
+      - title: Copying dependencies
+        url: https://maven.apache.org/plugins/maven-dependency-plugin/examples/copying-project-dependencies.html
+    quickstart:
+      command: mvn dependency:tree
+      note: prints every dependency and the one that brought it in.
+    related: [versions-maven-plugin, maven-enforcer-plugin]
+
+  - name: maven-deploy-plugin
+    groupId: org.apache.maven.plugins
+    summary: Deploys the built artifact to a remote repository.
+    description: >-
+      Uploads the artifacts of the build, with their POM, to the remote
+      repository named in distributionManagement. Maven runs it in the deploy
+      phase, the last one of the build.
+    task: Publish a release
+    category: packaging
+    maintainer: core
+    personas: [build-engineer, release-manager]
+    version: 3.2.0
+    released: 2026-09-11
+    docs: https://maven.apache.org/plugins/maven-deploy-plugin/
+    source: https://github.com/apache/maven-deploy-plugin
+    issues: https://github.com/apache/maven-deploy-plugin/issues
+    useWhen:
+      - You publish snapshots or releases to a company repository.
+      - You need to upload a third-party JAR that has no POM.
+    guides:
+      - title: Usage
+        url: https://maven.apache.org/plugins/maven-deploy-plugin/usage.html
+      - title: Deploying a single file
+        url: https://maven.apache.org/plugins/maven-deploy-plugin/deploy-file-mojo.html
+    quickstart:
+      command: mvn deploy
+      note: needs a repository in <distributionManagement> and its credentials in settings.xml.
+    related: [maven-javadoc-plugin, versions-maven-plugin]
+
+  - name: versions-maven-plugin
+    groupId: org.codehaus.mojo
+    summary: Reports and updates dependency and plugin versions.
+    description: >-
+      Lists the dependencies and plugins that have newer versions, and updates
+      versions in the POM: the project's own version or the versions of its
+      dependencies.
+    task: Check updates
+    category: quality
+    maintainer: mojohaus
+    personas: [app-developer, build-engineer, release-manager]
+    version: 2.26.0
+    released: 2026-12-06
+    docs: https://www.mojohaus.org/versions/versions-maven-plugin/
+    source: https://github.com/mojohaus/versions
+    issues: https://github.com/mojohaus/versions/issues
+    keywords: [dependencies]
+    useWhen:
+      - You want to see which dependencies and plugins are outdated.
+      - You set the project version before a release.
+    avoidWhen:
+      - text: You need to know why a dependency is on the classpath
+        use: maven-dependency-plugin
+    guides:
+      - title: Dependency updates
+        url: https://www.mojohaus.org/versions/versions-maven-plugin/examples/display-dependency-updates.html
+      - title: Plugin updates
+        url: https://www.mojohaus.org/versions/versions-maven-plugin/examples/display-plugin-updates.html
+      - title: Setting the project version
+        url: https://www.mojohaus.org/versions/versions-maven-plugin/examples/set.html
+    quickstart:
+      command: mvn versions:display-dependency-updates
+      note: lists the newer versions; the POM is not changed.
+    related: [maven-dependency-plugin, maven-enforcer-plugin]
+
+  - name: jacoco-maven-plugin
+    groupId: org.jacoco
+    summary: Measures test code coverage and writes reports.
+    description: >-
+      Records which lines and branches the tests run, writes HTML, XML and CSV
+      coverage reports, and can fail the build when coverage drops below a
+      limit.
+    task: Measure coverage
+    category: testing
+    maintainer: community
+    organization: JaCoCo project (EclEmma)
+    personas: [app-developer, library-author, build-engineer]
+    version: 0.8.16
+    released: 2026-10-26
+    docs: https://www.jacoco.org/jacoco/trunk/doc/maven.html
+    source: https://github.com/jacoco/jacoco
+    issues: https://github.com/jacoco/jacoco/issues
+    keywords: [coverage, run tests]
+    useWhen:
+      - You want to see which code the tests do not reach.
+      - The build must fail when coverage drops below a limit.
+    guides:
+      - title: Preparing the agent
+        url: https://www.jacoco.org/jacoco/trunk/doc/prepare-agent-mojo.html
+      - title: Writing the report
+        url: https://www.jacoco.org/jacoco/trunk/doc/report-mojo.html
+      - title: Checking coverage limits
+        url: https://www.jacoco.org/jacoco/trunk/doc/check-mojo.html
+      - title: Aggregating modules
+        url: https://www.jacoco.org/jacoco/trunk/doc/report-aggregate-mojo.html
+    quickstart:
+      executions:
+        - goals: [prepare-agent]
+        - phase: verify
+          goals: [report]
+      command: mvn verify
+      note: the HTML report is written to target/site/jacoco/index.html.
+    related: [maven-surefire-plugin, maven-failsafe-plugin]
+
+  - name: maven-eclipse-plugin
+    groupId: org.apache.maven.plugins
+    summary: Generated Eclipse project files — use your IDE’s Maven import.
+    description: >-
+      Generated .project and .classpath files for Eclipse. It has been retired:
+      Eclipse, IntelliJ IDEA and VS Code all import Maven projects directly.
+    task: Set up an IDE
+    category: build
+    maintainer: core
+    personas: [app-developer]
+    version: "2.10"
+    released: 2015-05-24
+    docs: https://maven.apache.org/plugins/maven-eclipse-plugin/
+    source: https://svn.apache.org/repos/asf/maven/plugins/tags/maven-eclipse-plugin-2.10/
+    security: not-scanned
+    retired: true
+    avoidWhen:
+      - text: Always - import the project into your IDE as a Maven project
