@@ -1,0 +1,73 @@
+# Plugins listed in the Maven Plugin Catalogue.
+# The catalogue shows them in this order. To add a plugin, add an entry to this list.
+#
+# Fields:
+#   name        artifact ID
+#   summary     one sentence: what the plugin does
+#   task        what you want to get done, in plain words (used by the search)
+#   category    build | testing | packaging | quality
+#   maintainer  core | mojohaus | community
+#   version     latest stable version on Maven Central
+#   docs        documentation URL
+#   source      source code URL
+#   keywords    optional: extra search words
+#   security    optional: "ok" when the last scan found no known CVEs
+
+plugins:
+
+  - name: maven-compiler-plugin
+    summary: Compiles the project's Java sources.
+    task: Compile code
+    category: build
+    maintainer: core
+    version: 3.14.0
+    docs: https://maven.apache.org/plugins/maven-compiler-plugin/
+    source: https://github.com/apache/maven-compiler-plugin
+
+  - name: maven-surefire-plugin
+    summary: Runs unit tests in the test phase.
+    task: Run tests
+    category: testing
+    maintainer: core
+    version: 3.5.3
+    docs: https://maven.apache.org/surefire/maven-surefire-plugin/
+    source: https://github.com/apache/maven-surefire
+
+  - name: maven-jar-plugin
+    summary: Builds a JAR from compiled classes and resources.
+    task: Package a JAR
+    category: packaging
+    maintainer: core
+    version: 3.5.1
+    docs: https://maven.apache.org/plugins/maven-jar-plugin/
+    source: https://github.com/apache/maven-jar-plugin
+
+  - name: maven-shade-plugin
+    summary: Builds an uber-JAR with dependencies; can relocate packages.
+    task: Package a JAR
+    category: packaging
+    maintainer: core
+    version: 3.6.2
+    docs: https://maven.apache.org/plugins/maven-shade-plugin/
+    source: https://github.com/apache/maven-shade-plugin
+
+  - name: versions-maven-plugin
+    summary: Reports and updates dependency and plugin versions.
+    task: Check updates
+    category: quality
+    maintainer: mojohaus
+    version: 2.18.0
+    docs: https://www.mojohaus.org/versions/versions-maven-plugin/
+    source: https://github.com/mojohaus/versions
+
+  - name: jacoco-maven-plugin
+    summary: Measures test code coverage and writes reports.
+    task: Measure coverage
+    category: testing
+    maintainer: community
+    version: 0.8.16
+    docs: https://www.jacoco.org/jacoco/trunk/doc/maven.html
+    source: https://github.com/jacoco/jacoco
+    keywords:
+      - coverage
+      - tests
